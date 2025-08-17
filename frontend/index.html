@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.auth0.com/js/auth0/9.23/auth0.min.js"></script>
+</head>
+<body>  
+    <div class="container">
+        <div class="header">
+            <h1>Weather App</h1>
+            <p class="subtitle">Get real-time weather updates for your favorite cities</p>
+        </div>
+
+        <!-- Auth Section -->
+        <div class="auth-section">
+            <button id="btn-login" class="btn">🔐 Login to Continue</button>
+            <button id="btn-logout" class="btn btn-logout" style="display:none;">🚪 Logout</button>
+        </div>
+
+        <!-- Weather Section -->
+        <div id="weather" class="weather-section">
+            <div class="weather-header">
+                <span class="weather-icon">🌤️</span>
+                <h2 class="weather-title">Weather Updates</h2>
+            </div>
+
+            <!-- Desktop Table View -->
+            <div class="table-container">
+                <table class="weather-table">
+                    <thead>
+                        <tr>
+                            <th>🏙️ City</th>
+                            <th>☁️ Description</th>
+                            <th>🌡️ Temperature</th>
+                        </tr>
+                    </thead>
+                    <tbody id="weather-body">
+                        <!-- Rows will be populated dynamically -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mobile Card View -->
+            <div id="mobile-cards" class="mobile-cards">
+                <!-- Cards will be populated dynamically -->
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading" class="loading" style="display:none;">
+                <div class="spinner"></div>
+                <span>Loading weather data...</span>
+            </div>
+
+            <!-- Error State -->
+            <div id="error" class="error" style="display:none;">
+                <strong>⚠️ Error:</strong> <span id="error-message">Failed to load weather data</span>
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state" style="display:none;">
+                <div class="empty-icon">🌫️</div>
+                <h3>No Weather Data Available</h3>
+                <p>Please try again later or contact support if the issue persists.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
